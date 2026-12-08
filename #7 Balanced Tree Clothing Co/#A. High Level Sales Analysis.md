@@ -19,14 +19,14 @@ FROM balanced_tree.sales;
 ### 3. What was the total discount amount for all products?
 ```sql
 WITH revenue_discount AS (
-  SELECT ROUND((discount / 100.00), 2) AS discount_pct,
-  	qty,
-  	price
-  FROM balanced_tree.sales
+    SELECT ROUND((discount / 100.00), 2) AS discount_pct,
+        qty,
+        price
+    FROM balanced_tree.sales
   )
 SELECT TO_CHAR(SUM(qty * price), 'fm999,999,999') AS total_revenue,
-	TO_CHAR(SUM(qty * price * (1-discount_pct)), 'fm999,999,999') AS total_discount_revenue,
-	TO_CHAR(SUM(qty * price * (discount_pct)), 'fm999,999,999') AS discount_amount
+    TO_CHAR(SUM(qty * price * (1-discount_pct)), 'fm999,999,999') AS total_discount_revenue,
+    TO_CHAR(SUM(qty * price * (discount_pct)), 'fm999,999,999') AS discount_amount
 FROM revenue_discount;
 ```
 <img width="935" height="73" alt="image" src="https://github.com/user-attachments/assets/6aa20f94-93e0-4586-b811-f479398fe0f2" />
